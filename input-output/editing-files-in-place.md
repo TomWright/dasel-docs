@@ -16,6 +16,8 @@ dasel -i <format> '<query>' < file > file.tmp && mv file.tmp file
 
 If assigning a single value, it is important to use the `--root` flag — this ensures dasel outputs the entire document, not just the modified value.
 
+Comments in the file are kept, for the formats that support them. See [Comments in files](file-comments.md).
+
 ***
 
 ## Examples
@@ -39,6 +41,13 @@ dasel -i json --root 'settings.theme = "dark"' < config.json > config.json.tmp \
 ```bash
 dasel -i yaml --root '{$root..., "newField": "value"}' < data.yaml > data.yaml.tmp \
   && mv data.yaml.tmp data.yaml
+```
+
+### Delete a key from a YAML file
+
+```bash
+dasel -i yaml --root 'del(server.debug)' < config.yaml > config.yaml.tmp \
+  && mv config.yaml.tmp config.yaml
 ```
 
 ### Shell function for convenience

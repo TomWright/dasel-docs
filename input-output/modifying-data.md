@@ -62,6 +62,32 @@ $ echo '{
 
 ***
 
+#### Deleting Values
+
+Use [del](../functions/del.md) to delete values. Like an assignment, it changes the document in place, so use `--root` to output the whole document:
+
+```bash
+$ echo '{
+  "foo": {
+    "bar": "baz",
+    "qux": 1
+  }
+}' | dasel -i json --root 'foo.del(bar)'
+{
+    "foo": {
+        "qux": 1
+    }
+}
+```
+
+***
+
+#### Comments
+
+Comments in the document are kept when you modify it. See [Comments in files](file-comments.md).
+
+***
+
 #### Comparison
 
 | Mode     | Example Command                           | Output                                 |

@@ -16,6 +16,7 @@ It provides a consistent , powerful syntax to traverse and update data - making 
 * **Unified query syntax**: Access data in any format with the same selectors.
 * **Query & search**: Extract values, lists, or structures with intuitive syntax.
 * **Modify in place**: Update, insert, or delete values directly in structured files.
+* **Keeps comments**: Comments in YAML, TOML, HCL, INI, KDL and XML files are kept when editing and converting.
 * **Convert between formats**: Seamlessly transform data from JSON → YAML, TOML → JSON, etc.
 * **Script-friendly**: Simple CLI integration for shell scripts and pipelines.
 * **Library support**: Import and use in Go projects.

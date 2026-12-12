@@ -98,6 +98,24 @@ $ echo '{"firstName": "Tom", "lastName": "Wright"}' \
 
 ---
 
+## Delete keys or array items
+
+Use [del](functions/del.md) with any number of selectors:
+
+```bash
+$ echo '{"name": "Tom", "password": "secret", "tags": ["a", "tmp", "b"]}' \
+  | dasel -i json 'del(password, tags.filter($this == "tmp"))'
+{
+    "name": "Tom",
+    "tags": [
+        "a",
+        "b"
+    ]
+}
+```
+
+---
+
 ## Sum values from an array of objects
 
 ```bash
