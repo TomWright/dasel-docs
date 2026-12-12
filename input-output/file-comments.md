@@ -139,6 +139,7 @@ Dasel keeps comments, not the formatting around them. Writing a document lays it
 ## Format notes
 
 * **Block comments** (`/* */` in HCL and KDL) are written back as line comments, one per line.
+* **Characters a format can't hold in a comment**, such as control characters or a byte from a Latin-1 INI file, are written as an escape like `\u0001` or `\xE9` in YAML, TOML, XML and KDL, so the output can still be read.
 * **KDL**: a value with comments is written as a child node rather than a property, so its comments have a line of their own. The values after it in the same node are written as child nodes too, so they keep their order. Anything commented out with `/-`, including any comments within it, is not kept.
 * **TOML**: inline tables, such as `{ version = "1" }`, are written on one line, so comments within them are not kept.
 * **YAML**: comments within a flow style list or map, such as `[a, b]`, are written on the lines before the value holding it, as go-yaml can't always write them inside.
