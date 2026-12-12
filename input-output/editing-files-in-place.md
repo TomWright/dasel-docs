@@ -39,7 +39,7 @@ dasel -i json --root 'settings.theme = "dark"' < config.json > config.json.tmp \
 ### Add a new field to a YAML file
 
 ```bash
-dasel -i yaml --root '{$root..., "newField": "value"}' < data.yaml > data.yaml.tmp \
+dasel -i yaml --root '$root = {$root..., "newField": "value"}' < data.yaml > data.yaml.tmp \
   && mv data.yaml.tmp data.yaml
 ```
 

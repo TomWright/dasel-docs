@@ -54,11 +54,20 @@ $ echo '{
   }
 }' | dasel -i json --root 'foo.bar = "bong"'
 {
-  "foo": {
-    "bar": "bong"
-  }
+    "foo": {
+        "bar": "bong"
+    }
 }
 ```
+
+***
+
+#### Comparison
+
+| Mode     | Example Command                           | Output                                 |
+| -------- | ----------------------------------------- | -------------------------------------- |
+| Default  | `dasel -i json 'foo.bar = "bong"'`        | `"bong"` (final selector value)        |
+| `--root` | `dasel -i json --root 'foo.bar = "bong"'` | Full document with updated `"foo.bar"` |
 
 ***
 
@@ -85,12 +94,3 @@ $ echo '{
 #### Comments
 
 Comments in the document are kept when you modify it. See [Comments in files](file-comments.md).
-
-***
-
-#### Comparison
-
-| Mode     | Example Command                           | Output                                 |
-| -------- | ----------------------------------------- | -------------------------------------- |
-| Default  | `dasel -i json 'foo.bar = "bong"'`        | `"bong"` (final selector value)        |
-| `--root` | `dasel -i json --root 'foo.bar = "bong"'` | Full document with updated `"foo.bar"` |

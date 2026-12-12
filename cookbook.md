@@ -96,6 +96,16 @@ $ echo '{"firstName": "Tom", "lastName": "Wright"}' \
 }
 ```
 
+To rename a single key, copy it to the new key and [delete](functions/del.md) the old one. The new key goes at the end:
+
+```bash
+$ echo '{"firstName": "Tom", "lastName": "Wright"}' | dasel -i json '{$this..., "first": firstName}.del(firstName)'
+{
+    "lastName": "Wright",
+    "first": "Tom"
+}
+```
+
 ---
 
 ## Delete keys or array items
@@ -137,7 +147,7 @@ Use the `??` coalesce operator:
 
 ```bash
 $ echo '{"name": "Tom"}' | dasel -i json 'email ?? "not set"'
-not set
+"not set"
 ```
 
 ---
