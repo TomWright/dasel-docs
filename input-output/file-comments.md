@@ -122,6 +122,16 @@ $ dasel -i yaml -o xml < config.yaml
 
 `--compact` output has no comments, except in XML, which keeps them.
 
+## Leaving comments out
+
+`--strip-comments` writes the output without comments, in any format, XML included. It only changes what is written, so queries see the same data with or without it.
+
+```bash
+$ printf '# Application config\nname: app # The name shown in the UI\nport: 8080\n' | dasel -i yaml --strip-comments
+name: app
+port: 8080
+```
+
 ## Formatting
 
 Dasel keeps comments, not the formatting around them. Writing a document lays it out the way dasel writes that format: blank lines between values, indentation and quoting can change. A comment is written with a space after its marker, e.g. `#comment` is written as `# comment`, unless it starts with the marker, so `## Section` stays as it is. INI comments are written with `;`.
@@ -147,6 +157,14 @@ value.SetComments(c)
 ```
 
 The comments of a whole document are available from the value a reader returns, with `DocumentComments()`.
+
+To write a value without its comments, set `StripComments` in the writer options:
+
+```go
+opts := parsing.DefaultWriterOptions()
+opts.StripComments = true
+w, err := parsing.Format("yaml").NewWriter(opts)
+```
 
 Writers only write the comments of the value they are given if it is the root of a document, so that selecting part of a document doesn't write the comments around it. Readers mark the values they return with `MarkAsDocument()`. To write comments at the top or bottom of a value you built yourself, mark it too:
 
