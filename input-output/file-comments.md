@@ -27,7 +27,7 @@ Each value keeps the comments around it:
 * **Inline**: a comment at the end of the value's line. For a map, list, table or block, this is the comment after its opening line, e.g. after `server:` or `[server]`.
 * **After**: comment lines directly below the value that are followed by a blank line, or that are the last thing in an indented or bracketed block, such as a YAML map or an HCL block.
 
-Any other comment line comes before the next value. TOML tables and INI sections have no closing line, so a comment at the end of one with no blank line after it comes before the next table or section.
+Any other comment line comes before the next value. TOML tables and INI sections have no closing line, so a comment at the end of one with no blank line after it comes before the next table or section. A comment directly below a table or section header comes before the first value in it, even with a blank line after it.
 
 Comments at the top of a document followed by a blank line, and comments at the end of a document after a blank line, belong to the document itself.
 
@@ -130,6 +130,8 @@ Dasel keeps comments, not the formatting around them. Writing a document lays it
 
 * **Block comments** (`/* */` in HCL and KDL) are written back as line comments, one per line.
 * **KDL**: a value with comments is written as a child node rather than a property, so its comments have a line of their own. The values after it in the same node are written as child nodes too, so they keep their order. Anything commented out with `/-`, including any comments within it, is not kept.
+* **TOML**: inline tables, such as `{ version = "1" }`, are written on one line, so comments within them are not kept.
+* **YAML**: comments within a flow style list or map, such as `[a, b]`, are written on the lines before the value holding it, as go-yaml can't always write them inside.
 * **YAML**: a comment after an indented block, followed by a blank line or by a less indented line, comes after the value at its own indentation. For example, a comment lined up with `db:` and followed by a blank line comes after `db`, not after the last entry within it.
 * **HCL, KDL and XML** write a list as repeated blocks, nodes or elements, so comments on the list itself are written with its first item.
 * **XML** comments are written with a space inside the markers, e.g. `<!-- note -->`. XML comments can't contain `--`, so it is written as `- -`. A comment over several lines is written back as one comment when writing XML, and as one line comment per line in other formats. A comment inside an element with no child elements is written back inside it. In XML written on one line, a comment comes before the element that follows it.
