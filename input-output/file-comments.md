@@ -130,6 +130,7 @@ Dasel keeps comments, not the formatting around them. Writing a document lays it
 
 * **Block comments** (`/* */` in HCL and KDL) are written back as line comments, one per line.
 * **KDL**: a value with comments is written as a child node rather than a property, so its comments have a line of their own. The values after it in the same node are written as child nodes too, so they keep their order. Anything commented out with `/-`, including any comments within it, is not kept.
+* **YAML**: a comment after an indented block, followed by a blank line or by a less indented line, comes after the value at its own indentation. For example, a comment lined up with `db:` and followed by a blank line comes after `db`, not after the last entry within it.
 * **HCL, KDL and XML** write a list as repeated blocks, nodes or elements, so comments on the list itself are written with its first item.
 * **XML** comments are written with a space inside the markers, e.g. `<!-- note -->`. XML comments can't contain `--`, so it is written as `- -`. A comment over several lines is written back as one comment when writing XML, and as one line comment per line in other formats. A comment inside an element with no child elements is written back inside it. In XML written on one line, a comment comes before the element that follows it.
 
