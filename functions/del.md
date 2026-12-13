@@ -24,11 +24,13 @@ or chained:
 
 * `del` changes the document in place, the same as an assignment.
 * A selector that returns a list of values, such as [filter](filter.md), [search](search.md) or [recursive descent](../syntax/recursive-descent.md), deletes each value in the list. So does a [spread](../syntax/spread.md).
-* Values are deleted by identity, not by equality. `del($this[0])` removes the first item and leaves any other items that happen to be equal to it. A value that an earlier assignment copied to another key is only deleted from the key you select, so `{$this..., new: old}.del(old)` renames a key. Select it by its path: a recursive descent or search that passes over both keys can't tell which one it matched.
+* Each value is deleted from the key or index it was selected from, not by equality. `del($this[0])` removes the first item and leaves any other items that happen to be equal to it. A value that an earlier assignment copied to another key is only deleted from the key you select, so `{$this..., new: old}.del(old)` renames a key.
+* A value held in a [variable](../input-output/variables.md) is looked for in the value `del` is called on. If an assignment left it under more than one key, `del` can't tell which to delete and fails with `held by more than one entry, so select it by its path`.
 * Every value is found before any are removed, so `del($this[0], $this[2])` removes the first and third items of the original array.
 * Deleting a value also deletes its [comments](../input-output/file-comments.md).
 * A selector for a single value that doesn't exist is an error, e.g. a missing key fails with `map key not found`. A filter, search or recursive descent that matches nothing deletes nothing, as does spreading an empty array.
 * Only values within the value `del` is called on can be deleted. A value from elsewhere, such as `server.del($root.name)`, or one that isn't part of the document, such as `del(1)`, is an error, as is deleting the value itself with `del($this)`.
+* With several documents, such as a multi-document YAML file, `del` runs on each document, and `$root` in its arguments is that document. `del($root.tmp)` deletes `tmp` from each.
 
 {% hint style="info" %}
 Like an assignment, a chained call such as `server.del(debug)` returns `server`. Use `--root` to output the whole document. See [Modifying data](../input-output/modifying-data.md).
