@@ -47,3 +47,7 @@ $ echo '{"name": "Tom", "age": 30}' | dasel -i json -o json --compact
 $ echo '<Root><Name>Tom</Name></Root>' | dasel -i xml -o xml --compact
 <Root><Name>Tom</Name></Root>
 ```
+
+## Output without comments
+
+Comments in YAML, TOML, HCL, INI, KDL and XML input are kept in the output. Use `--strip-comments` to leave them out. See [Comments in files](file-comments.md).
