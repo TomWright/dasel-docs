@@ -207,3 +207,34 @@ $ echo '{"first": "Tom", "last": "Wright", "age": 30}' \
     "isAdult": true
 }
 ```
+
+---
+
+## Query TOML tables
+
+Given a `config.toml` file:
+
+```toml
+[web]
+port = 8080
+
+[admin]
+port = 9090
+```
+
+Use the same selectors as for a JSON or YAML object. For a known table, select the field by name:
+
+```bash
+$ dasel -i toml -o json 'web.port' < config.toml
+8080
+```
+
+If you don't know the table names in advance, `keys()` lists them. Use `values().map($this.port)` to collect the `port` from every table in this example. `-o json` formats the result; the input is still read directly as TOML.
+
+```bash
+$ dasel -i toml -o json --compact 'keys()' < config.toml
+["web","admin"]
+
+$ dasel -i toml -o json --compact 'values().map($this.port)' < config.toml
+[8080,9090]
+```
