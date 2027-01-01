@@ -90,6 +90,10 @@ marker
 }
 ```
 
+## Comments
+
+Comments written with `//` and `/* */` are kept, and written back as `//` comments. Anything commented out with `/-`, such as a node, argument or property, is not kept. See [Comments in files](file-comments.md).
+
 ## Examples
 
 ### Read a value from KDL

@@ -96,6 +96,34 @@ $ echo '{"firstName": "Tom", "lastName": "Wright"}' \
 }
 ```
 
+To rename a single key, copy it to the new key and [delete](functions/del.md) the old one. The new key goes at the end:
+
+```bash
+$ echo '{"firstName": "Tom", "lastName": "Wright"}' | dasel -i json '{$this..., "first": firstName}.del(firstName)'
+{
+    "lastName": "Wright",
+    "first": "Tom"
+}
+```
+
+---
+
+## Delete keys or array items
+
+Use [del](functions/del.md) with any number of selectors:
+
+```bash
+$ echo '{"name": "Tom", "password": "secret", "tags": ["a", "tmp", "b"]}' \
+  | dasel -i json 'del(password, tags.filter($this == "tmp"))'
+{
+    "name": "Tom",
+    "tags": [
+        "a",
+        "b"
+    ]
+}
+```
+
 ---
 
 ## Sum values from an array of objects
@@ -119,7 +147,7 @@ Use the `??` coalesce operator:
 
 ```bash
 $ echo '{"name": "Tom"}' | dasel -i json 'email ?? "not set"'
-not set
+"not set"
 ```
 
 ---

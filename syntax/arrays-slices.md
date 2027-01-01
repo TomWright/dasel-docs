@@ -20,6 +20,12 @@ A slice/array is a sequence of elements. They are zero indexed, not a fixed size
 [1, 2, 3].filter($this % 2 == 0)
 ```
 
+To remove elements from an array in the document, use [del](../functions/del.md):
+
+```
+del(items[0], items.filter($this > 10))
+```
+
 ## Accessing by index
 
 ```
